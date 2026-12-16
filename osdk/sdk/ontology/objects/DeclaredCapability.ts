@@ -17,29 +17,39 @@ import type {
 
 export namespace DeclaredCapability {
   export type PropertyKeys =
-    | 'capabilityDescription'
+    | 'canonicalTargetId'
+    | 'capabilityCategory'
     | 'capabilityName'
     | 'createdAt'
+    | 'declaredAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationNote';
+    | 'verificationDigest';
 
   export interface Links {
-    readonly declaringDeclaration: $SingleLinkAccessor<AvatarDeclaration>;
+    readonly declaringAvatar: $SingleLinkAccessor<AvatarDeclaration>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapabilityDescription'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capabilityDescription: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapabilityCategory'
+     */
+    readonly capabilityCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,6 +62,12 @@ export namespace DeclaredCapability {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeclaredAt'
+     */
+    readonly declaredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -85,6 +101,18 @@ export namespace DeclaredCapability {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -97,9 +125,9 @@ export namespace DeclaredCapability {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationNote'
+     *   display name: 'VerificationDigest'
      */
-    readonly verificationNote: $PropType['string'] | undefined;
+    readonly verificationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +158,7 @@ export interface DeclaredCapability extends $ObjectTypeDefinition {
     strictProps: DeclaredCapability.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DeclaredCapability';
-    description: 'A specific capability claimed by an avatar declaration (e.g. photo-to-VRM conversion, WebGPU rendering, speech synthesis).';
+    description: 'A specific capability asserted by an avatar declaration, such as speech synthesis, firehose consumption, or WebGPU shader execution.';
     displayName: 'Declared Capability';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface DeclaredCapability extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      declaringDeclaration: $ObjectMetadata.Link<AvatarDeclaration, false>;
+      declaringAvatar: $ObjectMetadata.Link<AvatarDeclaration, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +182,15 @@ export interface DeclaredCapability extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapabilityDescription'
+       *   display name: 'CanonicalTargetId'
        */
-      capabilityDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapabilityCategory'
+       */
+      capabilityCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,6 +203,12 @@ export interface DeclaredCapability extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeclaredAt'
+       */
+      declaredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,6 +242,18 @@ export interface DeclaredCapability extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -214,9 +266,9 @@ export interface DeclaredCapability extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationNote'
+       *   display name: 'VerificationDigest'
        */
-      verificationNote: $PropertyDef<'string', 'nullable', 'single'>;
+      verificationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.DeclaredCapability';
     status: 'ACTIVE';

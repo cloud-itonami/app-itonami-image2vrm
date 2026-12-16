@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-image2vrm under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,69 +128,24 @@ export const objAvatarDeclaration = defineObject({
   apiName: "AvatarDeclaration",
   displayName: "Avatar Declaration",
   pluralDisplayName: "Avatar Declarations",
-  description: "A declared intent or specification for an avatar-generation system, as recorded in blueprint.edn or README.edn.",
+  description: "A formal declaration of a VTuber avatar identity, including its character name, visual style, and declared capabilities for autonomous operation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    declarationName: str(),
-    isicRev5Code: str(),
-    domainSlug: str(),
-    declaredCapabilities: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRuntimeArtifact = defineObject({
-  apiName: "RuntimeArtifact",
-  displayName: "Runtime Artifact",
-  pluralDisplayName: "Runtime Artifacts",
-  description: "An actual executable or renderable file present in the repository (HTML, WASM, JS, Svelte component).",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    filePath: str(),
-    artifactKind: str(),
-    byteSize: int(),
-    lineCount: int(),
-    lastModified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objProvenanceRecord = defineObject({
-  apiName: "ProvenanceRecord",
-  displayName: "Provenance Record",
-  pluralDisplayName: "Provenance Records",
-  description: "A record of where a file or artifact was extracted from, including source repo, revision, and extraction metadata.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sourceRepo: str(),
+    characterName: str(),
+    declarationVersion: str(),
+    isAutonomous: bool(),
+    declaredAt: ts(),
     sourceRevision: str(),
-    sourcePath: str(),
-    fileCount: int(),
-    totalBytes: int(),
-    extractedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,20 +155,24 @@ export const objDeclaredCapability = defineObject({
   apiName: "DeclaredCapability",
   displayName: "Declared Capability",
   pluralDisplayName: "Declared Capabilitys",
-  description: "A specific capability claimed by an avatar declaration (e.g. photo-to-VRM conversion, WebGPU rendering, speech synthesis).",
+  description: "A specific capability asserted by an avatar declaration, such as speech synthesis, firehose consumption, or WebGPU shader execution.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     capabilityName: str(),
-    capabilityDescription: str(),
+    capabilityCategory: str(),
     isVerified: bool(),
-    verificationNote: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    verificationDigest: str(),
+    declaredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -179,21 +182,78 @@ export const objKotodamaSpec = defineObject({
   apiName: "KotodamaSpec",
   displayName: "Kotodama Specification",
   pluralDisplayName: "Kotodama Specifications",
-  description: "A kotodama.jsonld specification describing an autonomous character persona, its behavior, and data sources.",
+  description: "A structured specification (kotodama.jsonld) describing the linguistic, behavioral, and interaction model of an avatar character.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    characterName: str(),
-    language: str(),
-    dataSources: str(),
-    autonomyLevel: str(),
-    specPath: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    specVersion: str(),
+    languageCode: str(),
+    interactionModel: str(),
+    hasSpeechOutput: bool(),
+    classifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objRuntimeArtifact = defineObject({
+  apiName: "RuntimeArtifact",
+  displayName: "Runtime Artifact",
+  pluralDisplayName: "Runtime Artifacts",
+  description: "An artifact produced during avatar runtime execution, including shader pipelines, asset bundles, and rendered output metadata.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    artifactType: str(),
+    assetCount: int(),
+    morphTargetCount: int(),
+    boneChainCount: int(),
+    producedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objProvenanceRecord = defineObject({
+  apiName: "ProvenanceRecord",
+  displayName: "Provenance Record",
+  pluralDisplayName: "Provenance Records",
+  description: "A record tracing the origin, extraction, and transformation history of an avatar declaration or runtime artifact.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sourceRepository: str(),
+    sourceRevision: str(),
+    fileCount: int(),
+    byteSize: int(),
+    extractedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,98 +263,54 @@ export const objShaderPipeline = defineObject({
   apiName: "ShaderPipeline",
   displayName: "Shader Pipeline",
   pluralDisplayName: "Shader Pipelines",
-  description: "A declared or implemented rendering pipeline specification including shader types, morph targets, bones, and spring-bone chains.",
+  description: "A declared WebGPU shader pipeline configuration including MToon, PBR, and custom material definitions for avatar rendering.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     pipelineName: str(),
-    morphTargetCount: int(),
-    boneCount: int(),
-    springBoneChainCount: int(),
-    assetLibrarySize: int(),
-    isImplemented: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    shaderCount: int(),
+    usesMtoon: bool(),
+    usesPbr: bool(),
+    configuredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkDeclaresCapability = defineLink({
-  apiName: "declaresCapability",
+export const linkAvatarHasCapability = defineLink({
+  apiName: "avatarHasCapability",
   one: {
     object: objAvatarDeclaration,
     metadata: {
-      apiName: "declaredCapabilitiesViaDeclaresCapability",
-      displayName: "declaredCapabilitiesViaDeclaresCapability",
-      pluralDisplayName: "declaredCapabilitiesViaDeclaresCapability",
+      apiName: "capabilities",
+      displayName: "capabilities",
+      pluralDisplayName: "capabilities",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objDeclaredCapability,
     metadata: {
-      apiName: "declaringDeclaration",
-      displayName: "declaringDeclaration",
-      pluralDisplayName: "declaringDeclaration",
+      apiName: "declaringAvatar",
+      displayName: "declaringAvatar",
+      pluralDisplayName: "declaringAvatar",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkContainsArtifact = defineLink({
-  apiName: "containsArtifact",
-  one: {
-    object: objAvatarDeclaration,
-    metadata: {
-      apiName: "runtimeArtifacts",
-      displayName: "runtimeArtifacts",
-      pluralDisplayName: "runtimeArtifacts",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objRuntimeArtifact,
-    metadata: {
-      apiName: "containingDeclaration",
-      displayName: "containingDeclaration",
-      pluralDisplayName: "containingDeclaration",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkExtractedFrom = defineLink({
-  apiName: "extractedFrom",
-  one: {
-    object: objRuntimeArtifact,
-    metadata: {
-      apiName: "provenanceRecords",
-      displayName: "provenanceRecords",
-      pluralDisplayName: "provenanceRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objProvenanceRecord,
-    metadata: {
-      apiName: "extractedArtifacts",
-      displayName: "extractedArtifacts",
-      pluralDisplayName: "extractedArtifacts",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkSpecifiesCharacter = defineLink({
-  apiName: "specifiesCharacter",
+export const linkAvatarHasKotodamaSpec = defineLink({
+  apiName: "avatarHasKotodamaSpec",
   one: {
     object: objAvatarDeclaration,
     metadata: {
@@ -307,19 +323,65 @@ export const linkSpecifiesCharacter = defineLink({
   toMany: {
     object: objKotodamaSpec,
     metadata: {
-      apiName: "specifyingDeclaration",
-      displayName: "specifyingDeclaration",
-      pluralDisplayName: "specifyingDeclaration",
+      apiName: "declaringAvatar",
+      displayName: "declaringAvatar",
+      pluralDisplayName: "declaringAvatar",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDeclaresPipeline = defineLink({
-  apiName: "declaresPipeline",
+export const linkKotodamaSpecClassifiesArtifact = defineLink({
+  apiName: "kotodamaSpecClassifiesArtifact",
   one: {
-    object: objAvatarDeclaration,
+    object: objKotodamaSpec,
+    metadata: {
+      apiName: "classifiedArtifacts",
+      displayName: "classifiedArtifacts",
+      pluralDisplayName: "classifiedArtifacts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRuntimeArtifact,
+    metadata: {
+      apiName: "classifyingSpec",
+      displayName: "classifyingSpec",
+      pluralDisplayName: "classifyingSpec",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkRuntimeArtifactHasProvenance = defineLink({
+  apiName: "runtimeArtifactHasProvenance",
+  one: {
+    object: objRuntimeArtifact,
+    metadata: {
+      apiName: "provenanceRecords",
+      displayName: "provenanceRecords",
+      pluralDisplayName: "provenanceRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objProvenanceRecord,
+    metadata: {
+      apiName: "originatingArtifact",
+      displayName: "originatingArtifact",
+      pluralDisplayName: "originatingArtifact",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkRuntimeArtifactUsesShaderPipeline = defineLink({
+  apiName: "runtimeArtifactUsesShaderPipeline",
+  one: {
+    object: objRuntimeArtifact,
     metadata: {
       apiName: "shaderPipelines",
       displayName: "shaderPipelines",
@@ -330,26 +392,72 @@ export const linkDeclaresPipeline = defineLink({
   toMany: {
     object: objShaderPipeline,
     metadata: {
-      apiName: "declaringPipeline",
-      displayName: "declaringPipeline",
-      pluralDisplayName: "declaringPipeline",
+      apiName: "usedByArtifacts",
+      displayName: "usedByArtifacts",
+      pluralDisplayName: "usedByArtifacts",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "image2vrmAvatarDeclarationToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "image2vrmAvatarDeclarationGovernedRecords",
+      displayName: "image2vrmAvatarDeclarationGovernedRecords",
+      pluralDisplayName: "image2vrmAvatarDeclarationGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAvatarDeclaration,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "image2vrmAvatarDeclarationToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "image2vrmAvatarDeclarationDomainItems",
+      displayName: "image2vrmAvatarDeclarationDomainItems",
+      pluralDisplayName: "image2vrmAvatarDeclarationDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAvatarDeclaration,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterAvatarDeclaration = defineCreateObjectAction({
   objectType: objAvatarDeclaration,
   apiName: "register-avatar-declaration",
   displayName: "Register Avatar Declaration",
-  description: "Create a new avatar declaration record from blueprint.edn or README.edn metadata.",
+  description: "Registers a new avatar declaration with character identity, autonomy flag, and source revision provenance.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    declarationName: reqStr(),
-    isicRev5Code: reqStr(),
-    domainSlug: reqStr(),
+    characterName: reqStr(),
+    declarationVersion: reqStr(),
+    isAutonomous: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -358,17 +466,17 @@ export const actionRegisterAvatarDeclaration = defineCreateObjectAction({
   },
 });
 
-export const actionVerifyDeclaredCapability = defineCreateObjectAction({
-  objectType: objDeclaredCapability,
-  apiName: "verify-declared-capability",
-  displayName: "Verify Declared Capability",
-  description: "Mark a declared capability as verified or unverified based on runtime artifact inspection.",
+export const actionClassifyKotodamaSpec = defineCreateObjectAction({
+  objectType: objKotodamaSpec,
+  apiName: "classify-kotodama-spec",
+  displayName: "Classify Kotodama Specification",
+  description: "Classifies a kotodama.jsonld specification by language, interaction model, and speech capability.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    capabilityName: reqStr(),
-    capabilityDescription: reqStr(),
-    isVerified: reqBool(),
+    specVersion: reqStr(),
+    languageCode: reqStr(),
+    interactionModel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -381,13 +489,32 @@ export const actionRecordProvenanceExtraction = defineCreateObjectAction({
   objectType: objProvenanceRecord,
   apiName: "record-provenance-extraction",
   displayName: "Record Provenance Extraction",
-  description: "Log a file extraction event from a source repository revision.",
+  description: "Records the extraction provenance including source repository, revision, file count, and byte size.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sourceRepo: reqStr(),
+    sourceRepository: reqStr(),
     sourceRevision: reqStr(),
-    sourcePath: reqStr(),
+    fileCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionVerifyDeclaredCapability = defineCreateObjectAction({
+  objectType: objDeclaredCapability,
+  apiName: "verify-declared-capability",
+  displayName: "Verify Declared Capability",
+  description: "Verifies a declared capability against runtime evidence and produces a verification digest.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    capabilityName: reqStr(),
+    capabilityCategory: reqStr(),
+    isVerified: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,32 +527,13 @@ export const actionAuditRuntimeArtifact = defineCreateObjectAction({
   objectType: objRuntimeArtifact,
   apiName: "audit-runtime-artifact",
   displayName: "Audit Runtime Artifact",
-  description: "Inspect a runtime artifact and flag discrepancies between declared and actual behavior.",
+  description: "Audits a runtime artifact for compliance with declared execution mode and shader pipeline constraints.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    filePath: reqStr(),
-    artifactKind: reqStr(),
-    byteSize: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionClassifyKotodamaSpec = defineCreateObjectAction({
-  objectType: objKotodamaSpec,
-  apiName: "classify-kotodama-spec",
-  displayName: "Classify Kotodama Spec",
-  description: "Assign an autonomy level and data-source classification to a kotodama specification.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    characterName: reqStr(),
-    language: reqStr(),
-    dataSources: reqStr(),
+    artifactType: reqStr(),
+    assetCount: reqInt(),
+    morphTargetCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

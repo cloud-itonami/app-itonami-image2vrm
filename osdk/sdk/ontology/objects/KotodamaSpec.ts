@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AvatarDeclaration } from './AvatarDeclaration.js';
+import type { RuntimeArtifact } from './RuntimeArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,48 +18,46 @@ import type {
 
 export namespace KotodamaSpec {
   export type PropertyKeys =
-    | 'autonomyLevel'
-    | 'characterName'
+    | 'canonicalTargetId'
+    | 'classifiedAt'
     | 'createdAt'
-    | 'dataSources'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'language'
-    | 'specPath'
+    | 'hasSpeechOutput'
+    | 'interactionModel'
+    | 'languageCode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'specVersion'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly specifyingDeclaration: $SingleLinkAccessor<AvatarDeclaration>;
+    readonly classifiedArtifacts: RuntimeArtifact.ObjectSet;
+    readonly declaringAvatar: $SingleLinkAccessor<AvatarDeclaration>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AutonomyLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly autonomyLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CharacterName'
+     *   display name: 'ClassifiedAt'
      */
-    readonly characterName: $PropType['string'] | undefined;
+    readonly classifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DataSources'
-     */
-    readonly dataSources: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +85,39 @@ export namespace KotodamaSpec {
     /**
      *   property status: active
      *
-     *   display name: 'Language'
+     *   display name: 'HasSpeechOutput'
      */
-    readonly language: $PropType['string'] | undefined;
+    readonly hasSpeechOutput: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpecPath'
+     *   display name: 'InteractionModel'
      */
-    readonly specPath: $PropType['string'] | undefined;
+    readonly interactionModel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LanguageCode'
+     */
+    readonly languageCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SpecVersion'
+     */
+    readonly specVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface KotodamaSpec extends $ObjectTypeDefinition {
     strictProps: KotodamaSpec.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotodamaSpec';
-    description: 'A kotodama.jsonld specification describing an autonomous character persona, its behavior, and data sources.';
+    description: 'A structured specification (kotodama.jsonld) describing the linguistic, behavioral, and interaction model of an avatar character.';
     displayName: 'Kotodama Specification';
     icon: {
       type: 'blueprint';
@@ -146,13 +169,14 @@ export interface KotodamaSpec extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      specifyingDeclaration: $ObjectMetadata.Link<AvatarDeclaration, false>;
+      classifiedArtifacts: $ObjectMetadata.Link<RuntimeArtifact, true>;
+      declaringAvatar: $ObjectMetadata.Link<AvatarDeclaration, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,27 +185,21 @@ export interface KotodamaSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AutonomyLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      autonomyLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CharacterName'
+       *   display name: 'ClassifiedAt'
        */
-      characterName: $PropertyDef<'string', 'nullable', 'single'>;
+      classifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DataSources'
-       */
-      dataSources: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +227,39 @@ export interface KotodamaSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Language'
+       *   display name: 'HasSpeechOutput'
        */
-      language: $PropertyDef<'string', 'nullable', 'single'>;
+      hasSpeechOutput: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecPath'
+       *   display name: 'InteractionModel'
        */
-      specPath: $PropertyDef<'string', 'nullable', 'single'>;
+      interactionModel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LanguageCode'
+       */
+      languageCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SpecVersion'
+       */
+      specVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

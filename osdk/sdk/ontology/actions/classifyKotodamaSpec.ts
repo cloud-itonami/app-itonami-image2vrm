@@ -11,29 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace classifyKotodamaSpec {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    autonomyLevel: {
-      displayName: 'AutonomyLevel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    characterName: {
-      displayName: 'CharacterName';
+    classifiedAt: {
+      displayName: 'ClassifiedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    dataSources: {
-      displayName: 'DataSources';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,16 +53,40 @@ export namespace classifyKotodamaSpec {
       nullable: false;
       type: 'string';
     };
-    language: {
-      displayName: 'Language';
+    hasSpeechOutput: {
+      displayName: 'HasSpeechOutput';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    interactionModel: {
+      displayName: 'InteractionModel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    specPath: {
-      displayName: 'SpecPath';
+    languageCode: {
+      displayName: 'LanguageCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    specVersion: {
+      displayName: 'SpecVersion';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -86,16 +104,14 @@ export namespace classifyKotodamaSpec {
   };
 
   /**
-   * Assign an autonomy level and data-source classification to a kotodama specification.
+   * Classifies a kotodama.jsonld specification by language, interaction model, and speech capability.
    */
   export interface Params {
-    readonly autonomyLevel?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly characterName: ActionParam.PrimitiveType<'string'>;
+    readonly classifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly dataSources: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +121,17 @@ export namespace classifyKotodamaSpec {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly language: ActionParam.PrimitiveType<'string'>;
+    readonly hasSpeechOutput?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly specPath?: ActionParam.PrimitiveType<'string'> | null;
+    readonly interactionModel: ActionParam.PrimitiveType<'string'>;
+
+    readonly languageCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly specVersion: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace classifyKotodamaSpec {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assign an autonomy level and data-source classification to a kotodama specification.
+     * Classifies a kotodama.jsonld specification by language, interaction model, and speech capability.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: classifyKotodamaSpec.Params,
@@ -132,30 +156,33 @@ export namespace classifyKotodamaSpec {
 }
 
 /**
- * Assign an autonomy level and data-source classification to a kotodama specification.
+ * Classifies a kotodama.jsonld specification by language, interaction model, and speech capability.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [autonomyLevel]
- * @param {ActionParam.PrimitiveType<"string">} characterName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [classifiedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} dataSources
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} language
- * @param {ActionParam.PrimitiveType<"string">} [specPath]
+ * @param {ActionParam.PrimitiveType<"boolean">} [hasSpeechOutput]
+ * @param {ActionParam.PrimitiveType<"string">} interactionModel
+ * @param {ActionParam.PrimitiveType<"string">} languageCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} specVersion
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface classifyKotodamaSpec extends ActionDefinition<classifyKotodamaSpec.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'classifyKotodamaSpec';
-    description: 'Assign an autonomy level and data-source classification to a kotodama specification.';
-    displayName: 'Classify Kotodama Spec';
+    description: 'Classifies a kotodama.jsonld specification by language, interaction model, and speech capability.';
+    displayName: 'Classify Kotodama Specification';
     modifiedEntities: {
       KotodamaSpec: {
         created: true;

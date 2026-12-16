@@ -11,17 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace auditRuntimeArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactKind: {
-      displayName: 'ArtifactKind';
+    artifactType: {
+      displayName: 'ArtifactType';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    byteSize: {
-      displayName: 'ByteSize';
+    assetCount: {
+      displayName: 'AssetCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    boneChainCount: {
+      displayName: 'BoneChainCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,29 +59,35 @@ export namespace auditRuntimeArtifact {
       nullable: false;
       type: 'string';
     };
-    filePath: {
-      displayName: 'FilePath';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lastModified: {
-      displayName: 'LastModified';
+    morphTargetCount: {
+      displayName: 'MorphTargetCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    producedAt: {
+      displayName: 'ProducedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    lineCount: {
-      displayName: 'LineCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,16 @@ export namespace auditRuntimeArtifact {
   };
 
   /**
-   * Inspect a runtime artifact and flag discrepancies between declared and actual behavior.
+   * Audits a runtime artifact for compliance with declared execution mode and shader pipeline constraints.
    */
   export interface Params {
-    readonly artifactKind: ActionParam.PrimitiveType<'string'>;
+    readonly artifactType: ActionParam.PrimitiveType<'string'>;
 
-    readonly byteSize: ActionParam.PrimitiveType<'integer'>;
+    readonly assetCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly boneChainCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +123,15 @@ export namespace auditRuntimeArtifact {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly filePath: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastModified?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly morphTargetCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly lineCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly producedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace auditRuntimeArtifact {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Inspect a runtime artifact and flag discrepancies between declared and actual behavior.
+     * Audits a runtime artifact for compliance with declared execution mode and shader pipeline constraints.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: auditRuntimeArtifact.Params,
@@ -132,29 +156,32 @@ export namespace auditRuntimeArtifact {
 }
 
 /**
- * Inspect a runtime artifact and flag discrepancies between declared and actual behavior.
+ * Audits a runtime artifact for compliance with declared execution mode and shader pipeline constraints.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactKind
- * @param {ActionParam.PrimitiveType<"integer">} byteSize
+ * @param {ActionParam.PrimitiveType<"string">} artifactType
+ * @param {ActionParam.PrimitiveType<"integer">} assetCount
+ * @param {ActionParam.PrimitiveType<"integer">} [boneChainCount]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} filePath
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModified]
- * @param {ActionParam.PrimitiveType<"integer">} [lineCount]
+ * @param {ActionParam.PrimitiveType<"integer">} morphTargetCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [producedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface auditRuntimeArtifact extends ActionDefinition<auditRuntimeArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'auditRuntimeArtifact';
-    description: 'Inspect a runtime artifact and flag discrepancies between declared and actual behavior.';
+    description: 'Audits a runtime artifact for compliance with declared execution mode and shader pipeline constraints.';
     displayName: 'Audit Runtime Artifact';
     modifiedEntities: {
       RuntimeArtifact: {

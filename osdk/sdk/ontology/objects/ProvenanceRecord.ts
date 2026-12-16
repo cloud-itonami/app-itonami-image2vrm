@@ -17,6 +17,8 @@ import type {
 
 export namespace ProvenanceRecord {
   export type PropertyKeys =
+    | 'byteSize'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -24,18 +26,30 @@ export namespace ProvenanceRecord {
     | 'extractedAt'
     | 'fileCount'
     | 'governanceStatus'
-    | 'sourcePath'
-    | 'sourceRepo'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceRepository'
     | 'sourceRevision'
-    | 'totalBytes'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly extractedArtifacts: $SingleLinkAccessor<RuntimeArtifact>;
+    readonly originatingArtifact: $SingleLinkAccessor<RuntimeArtifact>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ByteSize'
+     */
+    readonly byteSize: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +95,27 @@ export namespace ProvenanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'SourcePath'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourcePath: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceRepo'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceRepo: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceRepository'
+     */
+    readonly sourceRepository: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SourceRevision'
      */
     readonly sourceRevision: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TotalBytes'
-     */
-    readonly totalBytes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface ProvenanceRecord extends $ObjectTypeDefinition {
     strictProps: ProvenanceRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProvenanceRecord';
-    description: 'A record of where a file or artifact was extracted from, including source repo, revision, and extraction metadata.';
+    description: 'A record tracing the origin, extraction, and transformation history of an avatar declaration or runtime artifact.';
     displayName: 'Provenance Record';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,30 @@ export interface ProvenanceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      extractedArtifacts: $ObjectMetadata.Link<RuntimeArtifact, false>;
+      originatingArtifact: $ObjectMetadata.Link<RuntimeArtifact, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ByteSize'
+       */
+      byteSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +236,27 @@ export interface ProvenanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourcePath'
+       *   display name: 'OntologyVerificationState'
        */
-      sourcePath: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceRepo'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceRepo: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceRepository'
+       */
+      sourceRepository: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SourceRevision'
        */
       sourceRevision: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TotalBytes'
-       */
-      totalBytes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
