@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AvatarDeclaration } from './AvatarDeclaration.js';
+import type { KotodamaSpec } from './KotodamaSpec.js';
 import type { ProvenanceRecord } from './ProvenanceRecord.js';
+import type { ShaderPipeline } from './ShaderPipeline.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +19,53 @@ import type {
 
 export namespace RuntimeArtifact {
   export type PropertyKeys =
-    | 'artifactKind'
-    | 'byteSize'
+    | 'artifactType'
+    | 'assetCount'
+    | 'boneChainCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'filePath'
     | 'governanceStatus'
-    | 'lastModified'
-    | 'lineCount'
+    | 'morphTargetCount'
+    | 'ontologyVerificationState'
+    | 'producedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly containingDeclaration: $SingleLinkAccessor<AvatarDeclaration>;
+    readonly classifyingSpec: $SingleLinkAccessor<KotodamaSpec>;
     readonly provenanceRecords: ProvenanceRecord.ObjectSet;
+    readonly shaderPipelines: ShaderPipeline.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactKind'
+     *   display name: 'ArtifactType'
      */
-    readonly artifactKind: $PropType['string'] | undefined;
+    readonly artifactType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ByteSize'
+     *   display name: 'AssetCount'
      */
-    readonly byteSize: $PropType['integer'] | undefined;
+    readonly assetCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BoneChainCount'
+     */
+    readonly boneChainCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +93,33 @@ export namespace RuntimeArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'FilePath'
-     */
-    readonly filePath: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'MorphTargetCount'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly morphTargetCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lineCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProducedAt'
+     */
+    readonly producedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +162,7 @@ export interface RuntimeArtifact extends $ObjectTypeDefinition {
     strictProps: RuntimeArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RuntimeArtifact';
-    description: 'An actual executable or renderable file present in the repository (HTML, WASM, JS, Svelte component).';
+    description: 'An artifact produced during avatar runtime execution, including shader pipelines, asset bundles, and rendered output metadata.';
     displayName: 'Runtime Artifact';
     icon: {
       type: 'blueprint';
@@ -148,14 +171,15 @@ export interface RuntimeArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containingDeclaration: $ObjectMetadata.Link<AvatarDeclaration, false>;
+      classifyingSpec: $ObjectMetadata.Link<KotodamaSpec, false>;
       provenanceRecords: $ObjectMetadata.Link<ProvenanceRecord, true>;
+      shaderPipelines: $ObjectMetadata.Link<ShaderPipeline, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +188,27 @@ export interface RuntimeArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactKind'
+       *   display name: 'ArtifactType'
        */
-      artifactKind: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ByteSize'
+       *   display name: 'AssetCount'
        */
-      byteSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      assetCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BoneChainCount'
+       */
+      boneChainCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +236,33 @@ export interface RuntimeArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FilePath'
-       */
-      filePath: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'MorphTargetCount'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      morphTargetCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineCount'
+       *   display name: 'OntologyVerificationState'
        */
-      lineCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProducedAt'
+       */
+      producedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

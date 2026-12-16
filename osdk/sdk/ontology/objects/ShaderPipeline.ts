@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AvatarDeclaration } from './AvatarDeclaration.js';
+import type { RuntimeArtifact } from './RuntimeArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +17,39 @@ import type {
 
 export namespace ShaderPipeline {
   export type PropertyKeys =
-    | 'assetLibrarySize'
-    | 'boneCount'
+    | 'canonicalTargetId'
+    | 'configuredAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isImplemented'
-    | 'morphTargetCount'
+    | 'ontologyVerificationState'
     | 'pipelineName'
-    | 'springBoneChainCount'
+    | 'repositoryAnchorId'
+    | 'shaderCount'
     | 'updatedAt'
+    | 'usesMtoon'
+    | 'usesPbr'
     | 'validationDigest';
 
   export interface Links {
-    readonly declaringPipeline: $SingleLinkAccessor<AvatarDeclaration>;
+    readonly usedByArtifacts: $SingleLinkAccessor<RuntimeArtifact>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssetLibrarySize'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assetLibrarySize: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BoneCount'
+     *   display name: 'ConfiguredAt'
      */
-    readonly boneCount: $PropType['integer'] | undefined;
+    readonly configuredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +83,9 @@ export namespace ShaderPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'IsImplemented'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isImplemented: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'MorphTargetCount'
-     */
-    readonly morphTargetCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,15 +95,33 @@ export namespace ShaderPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'SpringBoneChainCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly springBoneChainCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShaderCount'
+     */
+    readonly shaderCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UsesMtoon'
+     */
+    readonly usesMtoon: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UsesPbr'
+     */
+    readonly usesPbr: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface ShaderPipeline extends $ObjectTypeDefinition {
     strictProps: ShaderPipeline.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ShaderPipeline';
-    description: 'A declared or implemented rendering pipeline specification including shader types, morph targets, bones, and spring-bone chains.';
+    description: 'A declared WebGPU shader pipeline configuration including MToon, PBR, and custom material definitions for avatar rendering.';
     displayName: 'Shader Pipeline';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface ShaderPipeline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      declaringPipeline: $ObjectMetadata.Link<AvatarDeclaration, false>;
+      usedByArtifacts: $ObjectMetadata.Link<RuntimeArtifact, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +182,15 @@ export interface ShaderPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssetLibrarySize'
+       *   display name: 'CanonicalTargetId'
        */
-      assetLibrarySize: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BoneCount'
+       *   display name: 'ConfiguredAt'
        */
-      boneCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      configuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,15 +224,9 @@ export interface ShaderPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsImplemented'
+       *   display name: 'OntologyVerificationState'
        */
-      isImplemented: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MorphTargetCount'
-       */
-      morphTargetCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,15 +236,33 @@ export interface ShaderPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SpringBoneChainCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      springBoneChainCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShaderCount'
+       */
+      shaderCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UsesMtoon'
+       */
+      usesMtoon: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UsesPbr'
+       */
+      usesPbr: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

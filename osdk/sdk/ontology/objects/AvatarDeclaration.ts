@@ -2,9 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DeclaredCapability } from './DeclaredCapability.js';
-import type { RuntimeArtifact } from './RuntimeArtifact.js';
 import type { KotodamaSpec } from './KotodamaSpec.js';
-import type { ShaderPipeline } from './ShaderPipeline.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,26 +20,42 @@ import type {
 
 export namespace AvatarDeclaration {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'characterName'
     | 'createdAt'
-    | 'declarationName'
-    | 'declaredCapabilities'
-    | 'domainSlug'
+    | 'declarationVersion'
+    | 'declaredAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isicRev5Code'
+    | 'isAutonomous'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceRevision'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly declaredCapabilitiesViaDeclaresCapability: DeclaredCapability.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly capabilities: DeclaredCapability.ObjectSet;
     readonly kotodamaSpecs: KotodamaSpec.ObjectSet;
-    readonly runtimeArtifacts: RuntimeArtifact.ObjectSet;
-    readonly shaderPipelines: ShaderPipeline.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CharacterName'
+     */
+    readonly characterName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,21 +65,15 @@ export namespace AvatarDeclaration {
     /**
      *   property status: active
      *
-     *   display name: 'DeclarationName'
+     *   display name: 'DeclarationVersion'
      */
-    readonly declarationName: $PropType['string'] | undefined;
+    readonly declarationVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DeclaredCapabilities'
+     *   display name: 'DeclaredAt'
      */
-    readonly declaredCapabilities: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DomainSlug'
-     */
-    readonly domainSlug: $PropType['string'] | undefined;
+    readonly declaredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -91,9 +101,27 @@ export namespace AvatarDeclaration {
     /**
      *   property status: active
      *
-     *   display name: 'IsicRev5Code'
+     *   display name: 'IsAutonomous'
      */
-    readonly isicRev5Code: $PropType['string'] | undefined;
+    readonly isAutonomous: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceRevision'
+     */
+    readonly sourceRevision: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -136,7 +164,7 @@ export interface AvatarDeclaration extends $ObjectTypeDefinition {
     strictProps: AvatarDeclaration.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AvatarDeclaration';
-    description: 'A declared intent or specification for an avatar-generation system, as recorded in blueprint.edn or README.edn.';
+    description: 'A formal declaration of a VTuber avatar identity, including its character name, visual style, and declared capabilities for autonomous operation.';
     displayName: 'Avatar Declaration';
     icon: {
       type: 'blueprint';
@@ -145,21 +173,33 @@ export interface AvatarDeclaration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      declaredCapabilitiesViaDeclaresCapability: $ObjectMetadata.Link<DeclaredCapability, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      capabilities: $ObjectMetadata.Link<DeclaredCapability, true>;
       kotodamaSpecs: $ObjectMetadata.Link<KotodamaSpec, true>;
-      runtimeArtifacts: $ObjectMetadata.Link<RuntimeArtifact, true>;
-      shaderPipelines: $ObjectMetadata.Link<ShaderPipeline, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CharacterName'
+       */
+      characterName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,21 +209,15 @@ export interface AvatarDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeclarationName'
+       *   display name: 'DeclarationVersion'
        */
-      declarationName: $PropertyDef<'string', 'nullable', 'single'>;
+      declarationVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DeclaredCapabilities'
+       *   display name: 'DeclaredAt'
        */
-      declaredCapabilities: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DomainSlug'
-       */
-      domainSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      declaredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,9 +245,27 @@ export interface AvatarDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicRev5Code'
+       *   display name: 'IsAutonomous'
        */
-      isicRev5Code: $PropertyDef<'string', 'nullable', 'single'>;
+      isAutonomous: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceRevision'
+       */
+      sourceRevision: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

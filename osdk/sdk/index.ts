@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   AvatarDeclaration,
   DeclaredCapability,
+  RepositoryAnchor,
   KotodamaSpec,
+  SekaiShushuDomain,
   ProvenanceRecord,
   RuntimeArtifact,
   ShaderPipeline,

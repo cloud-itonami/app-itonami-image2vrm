@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyDeclaredCapability {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capabilityDescription: {
-      displayName: 'CapabilityDescription';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capabilityCategory: {
+      displayName: 'CapabilityCategory';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -27,6 +33,12 @@ export namespace verifyDeclaredCapability {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    declaredAt: {
+      displayName: 'DeclaredAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -59,6 +71,18 @@ export namespace verifyDeclaredCapability {
       nullable: false;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -71,8 +95,8 @@ export namespace verifyDeclaredCapability {
       nullable: false;
       type: 'string';
     };
-    verificationNote: {
-      displayName: 'VerificationNote';
+    verificationDigest: {
+      displayName: 'VerificationDigest';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -80,14 +104,18 @@ export namespace verifyDeclaredCapability {
   };
 
   /**
-   * Mark a declared capability as verified or unverified based on runtime artifact inspection.
+   * Verifies a declared capability against runtime evidence and produces a verification digest.
    */
   export interface Params {
-    readonly capabilityDescription: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capabilityCategory: ActionParam.PrimitiveType<'string'>;
 
     readonly capabilityName: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly declaredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,17 +127,21 @@ export namespace verifyDeclaredCapability {
 
     readonly isVerified: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verificationNote?: ActionParam.PrimitiveType<'string'> | null;
+    readonly verificationDigest?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a declared capability as verified or unverified based on runtime artifact inspection.
+     * Verifies a declared capability against runtime evidence and produces a verification digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyDeclaredCapability.Params,
@@ -124,28 +156,32 @@ export namespace verifyDeclaredCapability {
 }
 
 /**
- * Mark a declared capability as verified or unverified based on runtime artifact inspection.
+ * Verifies a declared capability against runtime evidence and produces a verification digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} capabilityDescription
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} capabilityCategory
  * @param {ActionParam.PrimitiveType<"string">} capabilityName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [declaredAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isVerified
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [verificationNote]
+ * @param {ActionParam.PrimitiveType<"string">} [verificationDigest]
  */
 export interface verifyDeclaredCapability extends ActionDefinition<verifyDeclaredCapability.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyDeclaredCapability';
-    description: 'Mark a declared capability as verified or unverified based on runtime artifact inspection.';
+    description: 'Verifies a declared capability against runtime evidence and produces a verification digest.';
     displayName: 'Verify Declared Capability';
     modifiedEntities: {
       DeclaredCapability: {

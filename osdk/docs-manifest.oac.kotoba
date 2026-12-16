@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-image2vrm
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.image2vrmavatardeclaration.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-image2vrm")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 12024)
+    (:md/sha256 "4af13c27ae29ac82ac91ece8fad20bf58c0a47f3b94389ade83626f8c6927bc1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 7928)
+    (:md/sha256 "f1e325bcfa7dfbbd923a7fb280fced343407cdd21c221f234276619cbedd5599"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/character-maker-design.md")
+    (:md/role :doc)
+    (:md/bytes 9300)
+    (:md/sha256 "15d3aa4f3d75581156dd4f9d085ca7b3141489eba69bb6da83442ba19d7a16a1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 4888)
+    (:md/sha256 "5ca06523507f654b88e4c4c58e62a7a09c2a8908b1386544fe2ea154a52dc96a"))
+
+)
